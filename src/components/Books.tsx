@@ -101,10 +101,10 @@ export default function Books() {
           <p className={`section-label ${styles.subheading} reveal`}>Work in progress</p>
           <div className={`${styles.wipFeature} reveal`}>
             <div>
-              <p className={styles.kicker}>Epic romantasy</p>
+              <p className={styles.kicker}>Adult romantasy</p>
               <h3 className={styles.wipTitle}>The Unsound Sea</h3>
               <p className={styles.wipDesc}>
-                An adult sapphic romantasy set in a resonant water world. An epic fairytale and a
+                A sapphic romantasy set in a resonant water world. An epic fairytale and a
                 story of ecological reckoning: <em>Romeo and Juliet</em> in a sea being strip-mined
                 to silence.
               </p>

@@ -13,7 +13,6 @@ export default function About() {
           </div>
 
           <div className={styles.textCol}>
-            <p className="section-label reveal">About the author</p>
             <h2 className={`section-heading ${styles.heading} reveal`}>Miriam McNamara</h2>
 
             <div className={`${styles.bio} reveal`}>

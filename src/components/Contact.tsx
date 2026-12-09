@@ -39,7 +39,6 @@ export default function Contact() {
     <section className={styles.section} id="contact">
       <div className="container">
         <div className={styles.inner}>
-          <p className="section-label reveal">Say hello</p>
           <h2 className={`section-heading ${styles.heading} reveal`}>Get in touch</h2>
           <p className={`${styles.subtext} reveal`}>
             Whether you're a reader, a fellow author, or you'd like to get in touch

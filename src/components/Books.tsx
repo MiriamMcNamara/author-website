@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import styles from './Books.module.css'
 import { Bubbles, WaveDivider } from './Water'
 
@@ -7,6 +8,7 @@ interface Book {
   publisher: string
   synopsis: string
   award: string
+  awardBody: string
   goodreadsUrl: string
   bookshopUrl: string
   coverUrl: string
@@ -20,7 +22,8 @@ const publishedBooks: Book[] = [
     publisher: 'Sky Pony Press',
     synopsis:
       "There's no place for a girl in Mary's world — not in the home of her desperate, drunken mother, nor in the household of her wealthy grandmother, where no girl can be named heir. Disguised as a boy, Mary makes her living at sea. When pirates attack her ship and she spots a woman standing unafraid on the deck, gun and sword in hand, she turns her weapon on her own captain — and earns herself a place among Calico Jack's crew alongside the legendary Anne Bonny. Smitten and terrified in equal measure, Mary must decide what she's willing to risk for love and for her own unbinding.",
-    award: 'Gold Medal · IPPY Award, YA Fiction',
+    award: 'Gold Medal, YA Fiction',
+    awardBody: 'Independent Publisher Book Awards (IPPY)',
     goodreadsUrl:
       'https://www.goodreads.com/book/show/32295460-the-unbinding-of-mary-reade',
     bookshopUrl:
@@ -34,7 +37,8 @@ const publishedBooks: Book[] = [
     publisher: 'Sky Pony Press',
     synopsis:
       "It's 1930, and Birdie Williams's charmed life has crashed along with the stock market. Her father has vanished after his bank failed, and with it everyone's savings. A talented dancer with more impulse than sense, Birdie joins a barnstorming circus — she'll wing-walk across the Midwest and find her father in Chicago. But the circus is full of people she's never had to reckon with before, and June, the quiet stunt pilot who keeps saving her life, is becoming impossible to ignore. A story about privilege, love, and learning who you are when everything else falls away.",
-    award: 'Bronze Medal · IPPY Award, YA Fiction',
+    award: 'Bronze Medal, YA Fiction',
+    awardBody: 'Independent Publisher Book Awards (IPPY)',
     goodreadsUrl:
       'https://www.goodreads.com/book/show/35217473-an-impossible-distance-to-fall',
     bookshopUrl:
@@ -45,7 +49,10 @@ const publishedBooks: Book[] = [
 ]
 
 function BookCover({ book }: { book: Book }) {
+  // Duplicate of the "Buy on Bookshop.org" button for mouse and touch, so it is
+  // kept out of the tab order and hidden from screen readers.
   return (
+    <a href={book.bookshopUrl} target="_blank" rel="noopener noreferrer" className={styles.coverLink} tabIndex={-1} aria-hidden="true">
     <div className={styles.cover}>
       <span className={styles.coverFallback}>{book.title}</span>
       <img
@@ -55,6 +62,57 @@ function BookCover({ book }: { book: Book }) {
         onError={(e) => e.currentTarget.remove()}
       />
     </div>
+    </a>
+  )
+}
+
+function BookCard({ book }: { book: Book }) {
+  const [expanded, setExpanded] = useState(false)
+  const summaryId = `summary-${book.title.toLowerCase().replace(/\W+/g, '-')}`
+
+  return (
+    <article className={`${styles.card} reveal`}>
+      <BookCover book={book} />
+      <div className={styles.cardBody}>
+        <h3 className={styles.bookTitle}>{book.title}</h3>
+        <p className={styles.meta}>
+          {book.year} · {book.publisher}
+        </p>
+        <p className={styles.award}>
+          {/* Medal on its own line, so every card's award wraps in the same place. */}
+          <span>
+            {book.award}
+            <br />
+            {book.awardBody}
+          </span>
+        </p>
+        {/* Collapsed, the summary is cut to the same few lines on every card
+            (ending in an ellipsis) so the buttons line up across cards. */}
+        <p id={summaryId} className={`${styles.synopsis} ${expanded ? '' : styles.clamped}`}>
+          {book.synopsis}
+        </p>
+        <button
+          type="button"
+          className={styles.moreToggle}
+          aria-expanded={expanded}
+          aria-controls={summaryId}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? 'Show less' : 'Read more'}
+          <svg className={styles.moreIcon} viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <div className={styles.links}>
+          <a href={book.goodreadsUrl} target="_blank" rel="noopener noreferrer" className={styles.linkSecondary}>
+            Add on Goodreads
+          </a>
+          <a href={book.bookshopUrl} target="_blank" rel="noopener noreferrer" className={styles.linkPrimary}>
+            Buy on Bookshop.org
+          </a>
+        </div>
+      </div>
+    </article>
   )
 }
 
@@ -65,29 +123,10 @@ export default function Books() {
         <Bubbles count={7} variant="light" duration={[8, 6]} seed={3} className={styles.bubbles} />
         <div className="container">
           <h2 className={`section-heading ${styles.heading} reveal`}>Books</h2>
-          <p className={`section-label ${styles.subheading} reveal`}>Published works</p>
 
           <div className={styles.grid}>
             {publishedBooks.map((book) => (
-              <article key={book.title} className={`${styles.card} reveal`}>
-                <BookCover book={book} />
-                <div className={styles.cardBody}>
-                  <h3 className={styles.bookTitle}>{book.title}</h3>
-                  <p className={styles.meta}>
-                    {book.year} · {book.publisher}
-                  </p>
-                  <p className={styles.award}>{book.award}</p>
-                  <p className={styles.synopsis}>{book.synopsis}</p>
-                  <div className={styles.links}>
-                    <a href={book.goodreadsUrl} target="_blank" rel="noopener noreferrer" className={styles.linkPrimary}>
-                      Goodreads
-                    </a>
-                    <a href={book.bookshopUrl} target="_blank" rel="noopener noreferrer" className={styles.linkSecondary}>
-                      Bookshop.org
-                    </a>
-                  </div>
-                </div>
-              </article>
+              <BookCard key={book.title} book={book} />
             ))}
           </div>
         </div>
@@ -98,7 +137,7 @@ export default function Books() {
         <div className={styles.caustics} aria-hidden="true" />
         <Bubbles count={14} variant="dark" duration={[14, 16]} seed={11} className={styles.deepBubbles} />
         <div className="container" style={{ position: 'relative' }}>
-          <p className={`section-label ${styles.subheading} reveal`}>Work in progress</p>
+          <h2 className={`section-heading ${styles.wipHeading} reveal`}>Work in progress</h2>
           <div className={`${styles.wipFeature} reveal`}>
             <div>
               <p className={styles.kicker}>Adult romantasy</p>
@@ -108,6 +147,12 @@ export default function Books() {
                 story of ecological reckoning: <em>Romeo and Juliet</em> in a sea being strip-mined
                 to silence.
               </p>
+              <a href="#contact" className={styles.wipCta}>
+                Learn more
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </div>
             <div className={styles.ripples} aria-hidden="true">
               <span />

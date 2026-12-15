@@ -61,12 +61,12 @@ export default function Hero() {
       </div>
 
       <div className={styles.inner} data-hero-copy>
-        <p className={styles.eyebrow}>Author</p>
         <h1 className={styles.name}>
           Miriam
           <br />
           McNamara
         </h1>
+        <p className={styles.genre}>Queer YA &amp; romantasy author</p>
         <p className={styles.tagline}>Stories about finding yourself in unexpected places</p>
         <div className={styles.dive} data-whale-dive>
           <WhaleButton href="#books">Discover my books</WhaleButton>

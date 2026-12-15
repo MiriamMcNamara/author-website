@@ -26,7 +26,24 @@ export function startMotion(): () => void {
   )
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
 
-  if (reduce) return () => io.disconnect()
+  // After a jump to a section, show its content at once instead of fading in
+  // while the visitor is already looking at it.
+  const revealTarget = (hash: string) => {
+    const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null
+    target?.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'))
+  }
+  const onAnchorClick = (e: MouseEvent) => {
+    const link = (e.target as Element).closest?.('a[href^="#"]')
+    if (link) revealTarget(link.getAttribute('href') ?? '')
+  }
+  document.addEventListener('click', onAnchorClick)
+  revealTarget(location.hash)
+  const stopReveal = () => {
+    io.disconnect()
+    document.removeEventListener('click', onAnchorClick)
+  }
+
+  if (reduce) return stopReveal
 
   const waves = Array.from(document.querySelectorAll<HTMLElement>('.wave'))
   const clouds = Array.from(document.querySelectorAll<HTMLElement>('[data-cloud]'))
@@ -121,6 +138,6 @@ export function startMotion(): () => void {
     cancelAnimationFrame(raf)
     timers.forEach(clearTimeout)
     clearTimeout(spoutEnd)
-    io.disconnect()
+    stopReveal()
   }
 }

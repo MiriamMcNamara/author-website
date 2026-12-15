@@ -1,5 +1,22 @@
+/* The deepest water on the page: Contact sinks into the footer's abyss. */
 .section {
-  background: var(--foam);
+  overflow: hidden;
+  padding-bottom: 7rem;
+  color: #d8e9f3;
+  background: linear-gradient(180deg, var(--deep) 0%, #0d2741 55%, var(--abyss) 100%);
+}
+
+.bubbles {
+  inset: 0;
+}
+
+.inner {
+  position: relative;
+}
+
+.section ::selection {
+  background: rgba(226, 181, 106, 0.35);
+  color: #fff;
 }
 
 .inner {
@@ -9,10 +26,11 @@
 
 .heading {
   margin-bottom: 1rem;
+  color: #fff;
 }
 
 .subtext {
-  color: var(--text-2);
+  color: #c4dceb;
   margin-bottom: 2.5rem;
 }
 
@@ -38,7 +56,7 @@
   font-size: 0.7rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text-2);
+  color: var(--sky);
   font-weight: 600;
 }
 
@@ -48,25 +66,49 @@
   font-family: var(--body);
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--border-strong);
+  color: #fff;
+  caret-color: var(--glint);
+  background: rgba(191, 224, 242, 0.07);
+  border: 1px solid rgba(191, 224, 242, 0.3);
   border-radius: 12px;
   padding: 0.8rem 1rem;
   outline: none;
   resize: vertical;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.field input:hover:not(:disabled),
+.field textarea:hover:not(:disabled) {
+  border-color: rgba(191, 224, 242, 0.5);
+}
+
+/* Keep browser autofill from painting a white box under white text. */
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  box-shadow: 0 0 0 100px #14385a inset;
+  caret-color: var(--glint);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  color: var(--text-3);
+  color: #8fb0c6;
 }
 
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--sea);
-  box-shadow: 0 0 0 4px rgba(58, 132, 180, 0.14);
+  border-color: var(--shallows);
+  background: rgba(191, 224, 242, 0.11);
+  box-shadow: 0 0 0 4px rgba(127, 184, 219, 0.22);
+}
+
+.field input[aria-invalid],
+.field textarea[aria-invalid] {
+  border-color: #ffc2b5;
+}
+
+.fieldError {
+  font-size: 0.85rem;
+  color: #ffc2b5;
 }
 
 .field input:disabled,
@@ -77,6 +119,20 @@
 
 .submit {
   align-self: flex-start;
+  min-height: 44px;
+  background: var(--foam);
+  color: var(--deep);
+}
+
+.submit:hover:not(:disabled) {
+  background: #fff;
+  color: var(--deep);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--glint);
+  outline-offset: 3px;
 }
 
 .submit:disabled {
@@ -86,10 +142,15 @@
 
 .successMessage {
   padding: 1.5rem;
-  background: var(--mist);
-  border: 1px solid var(--border);
+  background: rgba(191, 224, 242, 0.08);
+  border: 1px solid rgba(191, 224, 242, 0.28);
   border-radius: 18px;
   text-align: center;
+}
+
+.successMessage:focus {
+  outline: 2px solid var(--glint);
+  outline-offset: 4px;
 }
 
 .successMessage p {
@@ -97,17 +158,35 @@
   font-variation-settings: var(--display-vars);
   font-size: 1.2rem;
   font-style: italic;
-  color: var(--tide);
+  color: var(--sky);
 }
 
 .errorMessage {
   font-size: 0.875rem;
-  color: #b44;
+  color: #ffc2b5;
 }
 
 .errorMessage a {
-  color: #b44;
+  color: #fff;
   text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.direct {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: #c4dceb;
+}
+
+.direct a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 181, 106, 0.7);
+  text-underline-offset: 0.25em;
+}
+
+.direct a:hover {
+  text-decoration-color: var(--glint);
 }
 
 @media (max-width: 480px) {

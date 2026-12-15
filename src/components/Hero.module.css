@@ -80,13 +80,13 @@
   will-change: transform, opacity;
 }
 
-.eyebrow {
+.genre {
   font-size: 0.75rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--tide);
   font-weight: 600;
-  margin-bottom: 1.4rem;
+  margin-bottom: 0.9rem;
 }
 
 .name {
@@ -94,7 +94,7 @@
   line-height: 0.92;
   letter-spacing: -0.02em;
   color: var(--deep);
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.4rem;
   font-weight: 350;
 }
 
@@ -135,5 +135,16 @@
 @media (max-width: 640px) {
   .inner {
     padding: 0 1.5rem 12vh;
+  }
+
+  /* Keep the flock in the open sky above the name on narrow screens. */
+  .birds {
+    top: 9%;
+    bottom: auto;
+    height: 25%;
+  }
+
+  .bird:nth-child(n + 4) {
+    display: none;
   }
 }

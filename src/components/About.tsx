@@ -17,25 +17,25 @@ export default function About() {
 
             <div className={`${styles.bio} reveal`}>
               <p>
-                Miriam McNamara is a queer YA and romantasy author who was born in Ireland,
-                raised in the American South, and now calls Minneapolis home. She has an MFA
-                in Writing from Vermont College of Fine Arts, where her debut novel{' '}
-                <em>The Unbinding of Mary Reade</em> won the Norma Fox Mazer Award for
+                Born in Ireland and raised in the American South, I now call Minneapolis
+                home. I'm a queer YA and romantasy author with an MFA in Writing from
+                Vermont College of Fine Arts, where my debut novel{' '}
+                <a href="#books" className={styles.bookLink}><em>The Unbinding of Mary Reade</em></a> won the Norma Fox Mazer Award for
                 a YA work-in-progress.
               </p>
               <p>
                 That book went on to win the Gold Medal for Young Adult Fiction from the
-                Independent Publishers Book Awards. Her second novel,{' '}
-                <em>An Impossible Distance to Fall</em>, took the Bronze.
+                Independent Publisher Book Awards. My second novel,{' '}
+                <a href="#books" className={styles.bookLink}><em>An Impossible Distance to Fall</em></a>, took the Bronze.
               </p>
               <p>
-                She's taken a few detours along the way, but stories have a way of pulling
-                you back. She's currently at work on an epic romantasy series set in a
-                world of water, and she's thrilled to be back where she belongs.
+                I've taken a few detours along the way, but stories have a way of pulling
+                you back. I'm currently at work on an epic romantasy series set in a
+                world of water, and I'm thrilled to be back where I belong.
               </p>
               <p>
-                When she's not writing, you'll find her in the kitchen, on the dance floor,
-                or making mischief with her partner, her dogs, and her friends.
+                When I'm not writing, you'll find me in the kitchen, on the dance floor,
+                or making mischief with my partner, my dogs, and my friends.
               </p>
             </div>
           </div>

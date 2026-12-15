@@ -1,36 +1,133 @@
+/* Continues Contact's abyss with no seam: the bottom of the sea. */
 .footer {
   position: relative;
-  padding: 3rem 2rem 2.5rem;
+  padding: 1rem 2rem 2.5rem;
   background: var(--abyss);
   color: #9fbccf;
-}
-
-.wave {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -59px;
-  height: 60px;
-  overflow: hidden;
+  font-size: 0.9rem;
 }
 
 .inner {
-  position: relative;
   max-width: var(--max-width);
   margin: 0 auto;
+}
+
+.top {
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  /* Bottom-align so the last section link sits level with the Goodreads link. */
+  align-items: flex-end;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(191, 224, 242, 0.14);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
 }
 
 .name {
   font-family: var(--display);
   font-variation-settings: var(--display-vars);
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   font-style: italic;
   color: #e3f0f7;
 }
 
-.copy {
+.tagline {
+  max-width: 28ch;
+  line-height: 1.6;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 0.9rem;
+}
+
+/* Section links line up with "Back to the surface" on the right edge. */
+.sections {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.contact a,
+.sections a,
+.surface {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #c4dceb;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.contact a,
+.sections a {
+  min-height: 36px;
+}
+
+.contact a:hover,
+.sections a:hover,
+.surface:hover {
+  color: #fff;
+  text-decoration-color: var(--glint);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
   font-size: 0.8rem;
+}
+
+.surface {
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.surface svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--glint);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface:hover svg {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 780px) {
+  .contact a,
+  .sections a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .sections {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
 }

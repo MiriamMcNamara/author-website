@@ -31,6 +31,7 @@
   font-weight: 400;
   color: var(--ink);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .wordmark:hover {
@@ -51,6 +52,7 @@
   font-weight: 400;
   transition: color 0.2s ease;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .links a::after {
@@ -70,17 +72,27 @@
   color: var(--tide);
 }
 
-.links a:hover::after {
+.links a:hover::after,
+.links a[aria-current]::after {
   transform: scaleX(1);
+}
+
+.links a[aria-current] {
+  color: var(--ink);
 }
 
 .menuToggle {
   display: none;
   flex-direction: column;
   gap: 5px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -11px -11px -11px 0;
   background: none;
   border: none;
-  padding: 4px;
+  padding: 0;
   cursor: pointer;
 }
 
@@ -93,7 +105,7 @@
   transform-origin: center;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 780px) {
   .menuToggle {
     display: flex;
   }
@@ -117,8 +129,15 @@
   }
 
   .links a {
-    padding: 0.6rem 0;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     border-bottom: 1px solid var(--border);
+  }
+
+  .links a[aria-current] {
+    font-weight: 600;
+    color: var(--tide);
   }
 
   .links a::after {

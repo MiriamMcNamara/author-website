@@ -140,12 +140,12 @@ export default function Books() {
           <h2 className={`section-heading ${styles.wipHeading} reveal`}>Work in progress</h2>
           <div className={`${styles.wipFeature} reveal`}>
             <div>
-              <p className={styles.kicker}>Adult romantasy</p>
+              <p className={styles.kicker}>Adult sapphic romantasy</p>
               <h3 className={styles.wipTitle}>The Unsound Sea</h3>
               <p className={styles.wipDesc}>
-                A sapphic romantasy set in a resonant water world. An epic fairytale and a
-                story of ecological reckoning: <em>Romeo and Juliet</em> in a sea being strip-mined
-                to silence.
+                A storm-singing sailor falls for the amphibious girl that saves her life, but they
+                are on opposite sides of a war over a sea being strip-mined to silence. Each holds
+                what the other needs to win, and must choose between her people and each other.
               </p>
               <a href="#contact" className={styles.wipCta}>
                 Learn more

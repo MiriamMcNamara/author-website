@@ -3,7 +3,7 @@ import styles from './Contact.module.css'
 import { Bubbles, WaveDivider } from './Water'
 
 // To enable this form:
-// 1. Create a free account at https://formspree.io using mimiwritesbooks@icloud.com
+// 1. Create a free account at https://formspree.io
 // 2. Create a new form and copy the form ID (looks like "xabc1234")
 // 3. Replace "YOUR_FORM_ID" below with your actual ID
 const FORMSPREE_ID = 'xreddoav'
@@ -11,8 +11,6 @@ const FORMSPREE_ID = 'xreddoav'
 type Status = 'idle' | 'sending' | 'sent' | 'error'
 type Field = 'name' | 'email' | 'message'
 type Errors = Partial<Record<Field, string>>
-
-const EMAIL = 'mimiwritesbooks@icloud.com'
 
 function validate(form: HTMLFormElement): Errors {
   const errors: Errors = {}
@@ -142,8 +140,7 @@ export default function Contact() {
 
               {status === 'error' && (
                 <p className={styles.errorMessage} role="alert">
-                  Your message didn't send. Please try again in a moment, or email me
-                  directly at <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+                  Your message didn't send. Please try again in a moment.
                 </p>
               )}
 
@@ -156,10 +153,6 @@ export default function Contact() {
               </button>
             </form>
           )}
-
-          <p className={styles.direct}>
-            Prefer email? <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          </p>
         </div>
       </div>
     </section>

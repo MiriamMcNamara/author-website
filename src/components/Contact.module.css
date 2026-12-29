@@ -172,23 +172,6 @@
   text-underline-offset: 0.2em;
 }
 
-.direct {
-  margin-top: 2rem;
-  font-size: 0.9rem;
-  color: #c4dceb;
-}
-
-.direct a {
-  color: #fff;
-  text-decoration: underline;
-  text-decoration-color: rgba(226, 181, 106, 0.7);
-  text-underline-offset: 0.25em;
-}
-
-.direct a:hover {
-  text-decoration-color: var(--glint);
-}
-
 @media (max-width: 480px) {
   .row {
     grid-template-columns: 1fr;

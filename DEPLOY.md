@@ -15,7 +15,7 @@ npm run build     # make sure it builds cleanly before pushing
 
 ## 2. Set up Formspree (contact form)
 
-1. Go to [formspree.io](https://formspree.io) and create a free account using **mimiwritesbooks@icloud.com**
+1. Go to [formspree.io](https://formspree.io) and create a free account
 2. Create a new form — name it anything (e.g. "Website contact")
 3. Copy the form ID (looks like `xabc1234`)
 4. Open `src/components/Contact.tsx` and replace `'YOUR_FORM_ID'` with your actual ID:

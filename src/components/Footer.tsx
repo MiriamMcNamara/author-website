@@ -1,6 +1,5 @@
 import styles from './Footer.module.css'
 
-const EMAIL = 'mimiwritesbooks@icloud.com'
 const GOODREADS = 'https://www.goodreads.com/author/show/15893242.Miriam_McNamara'
 
 export default function Footer() {
@@ -13,7 +12,6 @@ export default function Footer() {
             <span className={styles.name}>Miriam McNamara</span>
             <span className={styles.tagline}>Stories about finding yourself in unexpected places.</span>
             <div className={styles.contact}>
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               <a href={GOODREADS} target="_blank" rel="noopener noreferrer">
                 Goodreads
               </a>

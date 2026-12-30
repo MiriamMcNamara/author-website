@@ -143,9 +143,7 @@ export default function Books() {
               <p className={styles.kicker}>Adult sapphic romantasy</p>
               <h3 className={styles.wipTitle}>The Unsound Sea</h3>
               <p className={styles.wipDesc}>
-                A storm-singing sailor falls for the amphibious girl that saves her life, but they
-                are on opposite sides of a war over a sea being strip-mined to silence. Each holds
-                what the other needs to win, and must choose between her people and each other.
+                A selkie-inspired, star-crossed love story in a sea being strip-mined to silence.
               </p>
               <a href="#contact" className={styles.wipCta}>
                 Learn more
